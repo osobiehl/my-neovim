@@ -26,9 +26,9 @@ require('vars') -- Variables
 require('opts') -- Options
 require('keys') -- Keymaps
 require('plug') -- Plugins
-local lsp_config = require("lspconfig")
+local lsp_config = require('lspconfig')
 lsp_config.clangd.setup({})
-lsp_config.pyright.setup({})
+-- lsp_config.pyright.setup({})
 lsp_config.lua_ls.setup({})
 vim.g.rustaceanvim = {
 	-- Plugin configuration
@@ -99,9 +99,20 @@ require("codecompanion").setup({
 	--	opts = {
 	--		log_level = "DEBUG", -- or "TRACE"
 	--	},
+	adapters = {
+		anthropic = function()
+			return require("codecompanion.adapters").extend("anthropic", {
+				env = {
+					api_key = "ANTHROPIC_API_KEY",
+				},
+				-- url = vim.fn.getenv("ANTHROPIC_BEDROCK_BASE_URL"),
+
+			})
+		end,
+	},
 	strategies = {
 		chat = {
-			adapter = "copilot",
+			adapter = "copilot", -- or "anthropic"
 			slash_commands = {
 				["file"] = {
 					-- Location to the slash command in CodeCompanion
@@ -115,7 +126,7 @@ require("codecompanion").setup({
 			}
 		},
 		inline = {
-			adapter = "copilot",
+			adapter = "anthropic",
 		},
 	},
 	display = {
@@ -225,7 +236,7 @@ cmp.setup({
 		end,
 	},
 })
-require('nvim-treesitter.configs').setup {
+require('nvim-treesitter.config').setup {
 	ensure_installed = { "lua", "rust", "toml" },
 	auto_install = true,
 	highlight = {
@@ -246,7 +257,16 @@ require('treesitter-context').setup()
 vim.opt.termguicolors = true
 
 -- empty setup using defaults
-require("nvim-tree").setup()
+require('neo-tree').setup {
+  filesystem = {
+    filtered_items = {
+      visible = true,
+      hide_dotfiles = false,
+      hide_gitignored = true,
+    }
+  }
+}
+
 local telescope_actions = require("telescope.actions.set")
 
 local fixfolds = {

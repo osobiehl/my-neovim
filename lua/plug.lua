@@ -3,7 +3,10 @@ return require('packer').startup(function()
 	use 'williamboman/mason.nvim'
 	use 'williamboman/mason-lspconfig.nvim'
 	use 'neovim/nvim-lspconfig'
-	use 'mrcjkb/rustaceanvim'
+	use {
+		'mrcjkb/rustaceanvim',
+		branch = 'main',
+	}
 
 	use 'hrsh7th/nvim-cmp'
 
@@ -19,7 +22,9 @@ return require('packer').startup(function()
 	use 'hrsh7th/cmp-path'
 	use 'hrsh7th/cmp-buffer'
 	use 'hrsh7th/vim-vsnip'
-	use 'nvim-treesitter/nvim-treesitter'
+	use { 'nvim-treesitter/nvim-treesitter',
+		branch = 'main'
+	}
 	use 'nvim-treesitter/nvim-treesitter-context'
 
 	use 'puremourning/vimspector'
@@ -36,7 +41,7 @@ return require('packer').startup(function()
 	end }
 	-- Used to hop around:
 	use {
-		'nvim-telescope/telescope.nvim', tag = '0.1.8',
+		'nvim-telescope/telescope.nvim', tag = 'v0.2.2',
 		-- or                            , branch = '0.1.x',
 		requires = { { 'nvim-lua/plenary.nvim' }, { "nvim-telescope/telescope-live-grep-args.nvim" }, }, config = function()
 		require("telescope").load_extension("live_grep_args")
@@ -53,8 +58,10 @@ return require('packer').startup(function()
 	}
 
 	use {
-		'nvim-tree/nvim-tree.lua',
+		 "nvim-neo-tree/neo-tree.nvim",
 		requires = {
+			'nvim-lua/plenary.nvim',
+			'MunifTanjim/nui.nvim',
 			'nvim-tree/nvim-web-devicons', -- optional
 		},
 	}

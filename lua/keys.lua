@@ -52,31 +52,8 @@ vim.keymap.set('', 'T', function()
 end, { remap = true })
 
 hop.setup()
--- nvim tree mappings
-local function my_on_attach(bufnr)
-	local api = require "nvim-tree.api"
-
-	local function opts(desc)
-		return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
-	end
-
-	-- default mappings
-	api.config.mappings.default_on_attach(bufnr)
-
-	-- custom mappings
-	vim.keymap.set('n', '<C-t>', api.tree.change_root_to_parent, opts('Up'))
-	vim.keymap.set('n', '?', api.tree.toggle_help, opts('Help'))
-end
-
-
--- pass to setup along with your other options
-require("nvim-tree").setup {
-	---:w
-	---
-	on_attach = my_on_attach,
-	---
-}
-map("n", "<leader>nf", ":NvimTreeToggle<CR>")
+-- neo-tree
+map("n", "<leader>nf", ":Neotree toggle<CR>")
 -- ToggleTerm configuration
 local counter = 0
 vim.keymap.set('n', '<leader>nt', function()
