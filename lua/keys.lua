@@ -29,9 +29,8 @@ map('n', "De", ":call vimspector#Evaluate()<cr>")
 -- set leader key
 vim.g.mapleader = ';'
 local builtin = require('telescope.builtin')
-local tel_ext = require('telescope').extensions
 vim.keymap.set('n', '<leader>ff', builtin.find_files, {})
-vim.keymap.set('n', '<leader>fg', tel_ext.live_grep_args.live_grep_args, {})
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
 vim.keymap.set('n', '<leader>fb', builtin.buffers, {})
 vim.keymap.set('n', '<leader>fh', builtin.help_tags, {})
 vim.keymap.set('n', '<leader>fr', builtin.resume, {})
@@ -70,7 +69,7 @@ vim.keymap.set('n', '<leader>dt', function()
 end, {})
 
 vim.keymap.set('n', '<leader>`', ':ToggleTermToggleAll<CR>', {})
-vim.keymap.set('t', '<Esc>', '<C-\\><C-n>', {})
+vim.keymap.set('t', '<C-Space>', '<C-\\><C-n>', {})
 
 
 map('n', "<leader><Space>", ":lua vim.lsp.buf.code_action()<CR>")

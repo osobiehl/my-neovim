@@ -27,9 +27,7 @@ require('opts') -- Options
 require('keys') -- Keymaps
 require('plug') -- Plugins
 local lsp_config = require('lspconfig')
-lsp_config.clangd.setup({})
--- lsp_config.pyright.setup({})
-lsp_config.lua_ls.setup({})
+vim.lsp.enable({ "clangd" })
 vim.g.rustaceanvim = {
 	-- Plugin configuration
 	--  tools = {
@@ -236,20 +234,16 @@ cmp.setup({
 		end,
 	},
 })
-require('nvim-treesitter.config').setup {
-	ensure_installed = { "lua", "rust", "toml" },
-	auto_install = true,
-	highlight = {
-		enable = true,
-		additional_vim_regex_highlighting = false,
-	},
-	ident = { enable = true },
-	rainbow = {
-		enable = true,
-		extended_mode = true,
-		max_file_lines = nil,
-	}
-}
+require('nvim-treesitter').setup()
+require('nvim-treesitter').install { 'lua', 'rust', 'toml', 'c', 'cpp', 'python', 'javascript', 'typescript', 'xml' }
+
+vim.api.nvim_create_autocmd('FileType', {
+	pattern = { 'lua', 'rust', 'toml', 'c', 'cpp', 'python', 'javascript', 'typescript', 'xml' },
+	callback = function()
+		vim.treesitter.start()
+		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+	end,
+})
 
 require('treesitter-context').setup()
 
@@ -258,13 +252,13 @@ vim.opt.termguicolors = true
 
 -- empty setup using defaults
 require('neo-tree').setup {
-  filesystem = {
-    filtered_items = {
-      visible = true,
-      hide_dotfiles = false,
-      hide_gitignored = true,
-    }
-  }
+	filesystem = {
+		filtered_items = {
+			visible = true,
+			hide_dotfiles = false,
+			hide_gitignored = true,
+		}
+	}
 }
 
 local telescope_actions = require("telescope.actions.set")
