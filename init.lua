@@ -110,7 +110,7 @@ require("codecompanion").setup({
 	},
 	strategies = {
 		chat = {
-			adapter = "copilot", -- or "anthropic"
+			adapter = "anthropic",
 			slash_commands = {
 				["file"] = {
 					-- Location to the slash command in CodeCompanion
@@ -207,7 +207,6 @@ cmp.setup({
 	-- Installed sources:
 	sources = {
 		{ name = 'path' },                         -- file paths
-		--{ name = 'copilot',                group_index = 2 }, -- github copilot
 		{ name = 'nvim_lsp',               keyword_length = 3 }, -- from language server
 		{ name = 'nvim_lsp_signature_help' },      -- display function signatures with current parameter emphasized
 		{ name = 'nvim_lua',               keyword_length = 2 }, -- complete neovim's Lua runtime API such vim.lsp.*
@@ -223,7 +222,6 @@ cmp.setup({
 		fields = { 'menu', 'abbr', 'kind' },
 		format = function(entry, item)
 			local menu_icon = {
-				Copilot = '',
 				nvim_lsp = 'λ',
 				vsnip = '⋗',
 				buffer = 'Ω',
@@ -324,3 +322,13 @@ vim.cmd("cabbr <expr> %H expand('%:h')")
 
 -- Toggle Inlay Hints
 vim.lsp.inlay_hint.enable(true)
+
+-- Open Claude Code in a terminal split on startup
+vim.api.nvim_create_autocmd('VimEnter', {
+	callback = function()
+		if vim.fn.executable('claude') ~= 1 then return end
+		local prev = vim.api.nvim_get_current_win()
+		vim.cmd('botright vsplit | terminal claude')
+		vim.api.nvim_set_current_win(prev)
+	end,
+})
