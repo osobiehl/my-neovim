@@ -328,6 +328,5 @@ vim.api.nvim_create_autocmd('VimEnter', {
 	callback = function()
 		if vim.fn.executable('claude') ~= 1 then return end
 		vim.cmd('terminal claude')
-		vim.cmd('startinsert')
 	end,
 })
