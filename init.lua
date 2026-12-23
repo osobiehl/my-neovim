@@ -238,7 +238,7 @@ require('nvim-treesitter').setup()
 require('nvim-treesitter').install { 'lua', 'rust', 'toml', 'c', 'cpp', 'python', 'javascript', 'typescript', 'xml' }
 
 vim.api.nvim_create_autocmd('FileType', {
-	pattern = { 'lua', 'rust', 'toml', 'c', 'cpp', 'python', 'javascript', 'typescript', 'xml' },
+	pattern = { 'lua', 'rust', 'toml', 'c', 'cpp', 'python', 'javascript', 'typescript', 'xml', 'markdown' },
 	callback = function()
 		vim.treesitter.start()
 		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -246,6 +246,10 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 require('treesitter-context').setup()
+
+require('render-markdown').setup({
+	file_types = { 'markdown', 'codecompanion' },
+})
 
 -- set termguicolors to enable highlight groups
 vim.opt.termguicolors = true

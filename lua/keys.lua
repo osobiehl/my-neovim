@@ -102,6 +102,9 @@ vim.keymap.set('n', '<leader>hn', require("harpoon.ui").nav_next)
 map('n', "<leader>gh", ":CodeCompanionChat toggle<CR>")
 map('v', "<leader>gi", ":CodeCompanion /buffer ")
 
+-- Markdown rendering
+vim.keymap.set('n', '<leader>mr', ':RenderMarkdown toggle<CR>', { desc = 'Toggle markdown render' })
+
 
 
 

@@ -83,4 +83,9 @@ return require('packer').startup(function()
 	use { 'olimorris/codecompanion.nvim' }
 
 	use { 'https://gitlab.com/schrieveslaach/sonarlint.nvim', as = 'sonarlint.nvim' }
+
+	use {
+		'MeanderingProgrammer/render-markdown.nvim',
+		requires = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
+	}
 end)
