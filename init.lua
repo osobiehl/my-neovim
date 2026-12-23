@@ -323,12 +323,11 @@ vim.cmd("cabbr <expr> %H expand('%:h')")
 -- Toggle Inlay Hints
 vim.lsp.inlay_hint.enable(true)
 
--- Open Claude Code in a terminal split on startup
+-- Open Claude Code in a terminal on startup
 vim.api.nvim_create_autocmd('VimEnter', {
 	callback = function()
 		if vim.fn.executable('claude') ~= 1 then return end
-		local prev = vim.api.nvim_get_current_win()
-		vim.cmd('botright vsplit | terminal claude')
-		vim.api.nvim_set_current_win(prev)
+		vim.cmd('terminal claude')
+		vim.cmd('startinsert')
 	end,
 })
